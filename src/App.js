@@ -10,6 +10,8 @@ import CodingConventions from "./pages/CodingConventions";
 import FrameworksAndLibraries from "./pages/FrameworksAndLibraries";
 import AccessibilityAndWCAGGuidelines from "./pages/AccessibilityAndWCAGGuidelines";
 import AIAndTheFuture from "./pages/AIAndTheFuture";
+import AINews from "./pages/AINews";
+import AINewsArticle from "./pages/AINewsArticle";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import NotFound from "./pages/NotFound";
 import { DevEyesProvider } from "./context/DevEyesContext";
@@ -30,6 +32,8 @@ function App() {
             <Route path="/accessibilityandwcagguidelines" element={<AccessibilityAndWCAGGuidelines topic={topics[3]} />} />
             <Route path="/dsa" element={<DSA topic={topics[4]} />} />
             <Route path="/aiandthefuture" element={<AIAndTheFuture topic={topics[5]} />} />
+            <Route path="/ainews" element={<AINews topic={topics[6]} />} />
+            <Route path="/ainews/:slug" element={<AINewsArticle />} />
             <Route path="/OnlineTools" element={<OnlineTools />} />
             <Route path="/itempageLC" element={<ItemPage sol="lc" />} />
             <Route path="/itempageCW" element={<ItemPage sol="cw" />} />

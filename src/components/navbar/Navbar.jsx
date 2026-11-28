@@ -12,6 +12,7 @@ const navLinks = [
   { name: "Accessibility", href: "/accessibilityandwcagguidelines" },
   { name: "DSA", href: "/dsa" },
   { name: "AI & Future", href: "/aiandthefuture" },
+  { name: "AI News", href: "/ainews" },
 ];
 
 function toggleDark() {

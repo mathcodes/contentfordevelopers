@@ -72,3 +72,14 @@ Well, we all know that there are countless resources for basically any topic in 
 #### Why join the team?
 
 Well, we all know that there are countless resources for basically any topic in web development out there. So no, this is NOT just another resource that regurgitates info and slaps their logo on it. This is an effort to not only provide solutions to `Data Structures and Algorithms` problems, but to take each one a step or two further by including easy-to-follow, broken down explanations of each step. Pay it forward ;) Much love.
+
+## Publishing the weekly AI News briefing
+
+The **AI News** section (`/ainews`) is driven entirely by [`public/ai-news/articles.json`](public/ai-news/articles.json) — no code changes are needed to publish a new week.
+
+1. Add a new object to the `articles` array (copy an existing one as a template).
+2. Give it a unique `slug` (the date works well, e.g. `2026-12-01`) and an ISO `date` — the grid sorts newest first.
+3. Each `sections[].items[]` entry takes a `headline`, a `body` (use `**text**` for bold), and an optional `sources` array of `{ "name", "url" }` links shown under that fact.
+4. The article-level `sources` array is rendered as the Resources list at the bottom of the article.
+
+Each article opens in its own tab at `/ainews/<slug>`.
