@@ -2,6 +2,7 @@ import { HiCode } from 'react-icons/hi';
 import { GiDatabase, GiGraduateCap, GiArtificialIntelligence } from 'react-icons/gi';
 import { VscLibrary } from 'react-icons/vsc';
 import { FaClipboardCheck } from 'react-icons/fa';
+import { HiNewspaper } from 'react-icons/hi';
 
 export const topics = [
   {
@@ -64,5 +65,14 @@ export const topics = [
     link: '/aiandthefuture',
     icon: GiArtificialIntelligence,
   },
+  {
+    id: 6,
+    title: 'AI News',
+    description: 'A weekly briefing on AI, agentic tech, and industry news — every story linked back to its sources.',
+    point1: 'The biggest AI and Big Tech stories of the week',
+    point2: 'Agentic AI launches, funding, and regulation',
+    point3: 'Every fact backed by links to its sources',
+    link: '/ainews',
+    icon: HiNewspaper,
+  },
 ];
-
