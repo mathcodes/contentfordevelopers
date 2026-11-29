@@ -17,11 +17,11 @@ function RichText({ text }) {
   );
 }
 
-function SourceLinks({ sources }) {
+function SourceLinks({ sources, label = "Sources:", className = "mt-3" }) {
   if (!sources?.length) return null;
   return (
-    <p className="text-xs text-slate-500 dark:text-slate-400 mt-3 flex flex-wrap items-center gap-x-1 gap-y-1">
-      <span className="font-semibold uppercase tracking-wider mr-1">Sources:</span>
+    <p className={`text-xs text-slate-500 dark:text-slate-400 ${className} flex flex-wrap items-center gap-x-1 gap-y-1`}>
+      <span className="font-semibold uppercase tracking-wider mr-1">{label}</span>
       {sources.map((s, i) => (
         <React.Fragment key={s.url + i}>
           {i > 0 && <span aria-hidden="true">·</span>}
@@ -43,6 +43,12 @@ export default function AINewsArticle() {
   const { slug } = useParams();
   const { articles, loading, error } = useAINews();
   const article = articles.find((a) => a.slug === slug);
+  // Article-level resources; fall back to the union of section sources when a briefing cites per section.
+  const resources = article
+    ? article.sources?.length
+      ? article.sources
+      : [...new Map((article.sections || []).flatMap((s) => s.sources || []).map((s) => [s.url, s])).values()]
+    : [];
 
   useEffect(() => {
     if (article) document.title = `${article.title} | AI News | ContentForDevelopers`;
@@ -102,14 +108,15 @@ export default function AINewsArticle() {
                       </div>
                     ))}
                   </div>
+                  <SourceLinks sources={section.sources} label="Section sources:" className="mt-4 px-1" />
                 </section>
               ))}
 
-              {article.sources?.length > 0 && (
+              {resources.length > 0 && (
                 <section className="rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 p-6">
                   <h2 className="heading-3 mb-3">Resources</h2>
                   <ul className="space-y-2">
-                    {article.sources.map((s) => (
+                    {resources.map((s) => (
                       <li key={s.url} className="flex items-start gap-2 body text-sm">
                         <span className="mt-2 w-1.5 h-1.5 rounded-full bg-accent2 flex-shrink-0" />
                         <a
