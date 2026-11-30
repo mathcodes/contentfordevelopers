@@ -1,0 +1,165 @@
+diff --git a/src/data/solutionLC.js b/src/data/solutionLC.js
+index a47cfc8..66636c3 100644
+--- a/src/data/solutionLC.js
++++ b/src/data/solutionLC.js
+@@ -93,6 +93,7 @@ var addTwoNumbers = function(l1, l2) {
+   'Time_Complexity': "O(max(m,n))",
+   'Space_Complexity': "O(max(m,n))",
+   'image':'https://raw.githubusercontent.com/mathcodes/contentfordevelopers/main/src/assets/LeetCode/0002.AddTwoNumbers/1.addTwoNumbers.png',
++  'animation':'animations/leetcode-0002-add-two-numbers.html',
+ },
+ 
+ {
+diff --git a/src/pages/ItemPage.jsx b/src/pages/ItemPage.jsx
+index db3cfad..0e8c03e 100644
+--- a/src/pages/ItemPage.jsx
++++ b/src/pages/ItemPage.jsx
+@@ -75,6 +75,18 @@ export default function ItemPage({ sol }) {
+             <button className="text-2xl" id="button" onClick={showHide}>Diagram</button>
+             <a href={data[id].image}><img id="image" src={data[id].image} alt="img" width="50%" /></a>
+           </div>
++          {data[id].animation && (
++            <div className="md:col-span-2">
++              <h1 className="text-2xl">Animation</h1>
++              <iframe
++                title="Solution animation"
++                src={`${process.env.PUBLIC_URL}/${data[id].animation}`}
++                width="100%"
++                height="500"
++                style={{ border: "none" }}
++              />
++            </div>
++          )}
+         </div>
+         <Footer />
+       </div>
+diff --git a/src/pages/PageTemplate.jsx b/src/pages/PageTemplate.jsx
+index db59d93..9384eae 100644
+--- a/src/pages/PageTemplate.jsx
++++ b/src/pages/PageTemplate.jsx
+@@ -1,9 +1,39 @@
+ import React from 'react';
++import { Link } from 'react-router-dom';
++import { FaExternalLinkAlt } from 'react-icons/fa';
+ import Footer from "../components/footer/Footer";
+ import NavBar from "../components/navbar/Navbar";
++import { resourcesByTopicId } from '../data/resourcesData';
++
++function ResourceCard({ item }) {
++  const { title, url, description, icon: ItemIcon, internal } = item;
++  const cardInner = (
++    <div className="card p-5 h-full flex flex-col">
++      <div className="flex items-center gap-3 mb-2">
++        {ItemIcon && <ItemIcon className="w-5 h-5 text-accent2 flex-shrink-0" />}
++        <h3 className="heading-3 text-base">{title}</h3>
++        {!internal && <FaExternalLinkAlt className="w-3 h-3 text-slate-400 ml-auto flex-shrink-0" />}
++      </div>
++      {description && (
++        <p className="body text-sm text-slate-600 dark:text-slate-400">{description}</p>
++      )}
++    </div>
++  );
++
++  return internal ? (
++    <Link to={url} className="no-underline text-inherit">
++      {cardInner}
++    </Link>
++  ) : (
++    <a href={url} target="_blank" rel="noreferrer" className="no-underline text-inherit">
++      {cardInner}
++    </a>
++  );
++}
+ 
+ export default function PageTemplate({ topic }) {
+-  const { title, description, point1, point2, point3, icon: Icon } = topic || {};
++  const { id, title, description, point1, point2, point3, icon: Icon } = topic || {};
++  const resources = resourcesByTopicId[id];
+ 
+   return (
+     <div className="flex flex-col min-h-screen text-blue dark:text-white">
+@@ -24,28 +54,66 @@ export default function PageTemplate({ topic }) {
+                 </li>
+               ))}
+             </ul>
++            {resources?.note && (
++              <p className="body text-sm text-slate-500 dark:text-slate-400 max-w-2xl border-l-2 border-accent2 pl-4">
++                {resources.note}
++              </p>
++            )}
+           </div>
+         </section>
+ 
+-        <section className="py-16">
+-          <div className="site-container">
+-            <div className="rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 p-12 text-center">
+-              <p className="eyebrow text-slate-400 mb-2">In Progress</p>
+-              <h2 className="heading-2 text-slate-500 dark:text-slate-400">Content Coming Soon</h2>
+-              <p className="body text-slate-400 mt-3 max-w-md mx-auto">
+-                This section is actively being built. Want to help shape it?
+-              </p>
+-              <a
+-                className="btn-primary mt-6 inline-flex"
+-                href="https://github.com/mathcodes/contentfordevelopers/blob/main/CONTRIBUTING.md"
+-                target="_blank"
+-                rel="noreferrer"
+-              >
+-                Contribute
+-              </a>
++        {resources ? (
++          <section className="py-16">
++            <div className="site-container space-y-12">
++              {resources.sections.map((sec) => (
++                <div key={sec.category}>
++                  <h2 className="heading-2 mb-5">{sec.category}</h2>
++                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
++                    {sec.items.map((item) => (
++                      <ResourceCard key={item.title} item={item} />
++                    ))}
++                  </div>
++                </div>
++              ))}
++
++              <div className="rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 p-10 text-center">
++                <p className="eyebrow text-slate-400 mb-2">Know a better resource?</p>
++                <h2 className="heading-3 text-slate-500 dark:text-slate-400">Help keep this list current</h2>
++                <p className="body text-sm text-slate-400 mt-2 max-w-md mx-auto">
++                  Links and best practices age fast — open a PR if something here is outdated or missing.
++                </p>
++                <a
++                  className="btn-primary mt-5 inline-flex"
++                  href="https://github.com/mathcodes/contentfordevelopers/blob/main/CONTRIBUTING.md"
++                  target="_blank"
++                  rel="noreferrer"
++                >
++                  Contribute
++                </a>
++              </div>
+             </div>
+-          </div>
+-        </section>
++          </section>
++        ) : (
++          <section className="py-16">
++            <div className="site-container">
++              <div className="rounded-xl border-2 border-dashed border-slate-200 dark:border-slate-700 p-12 text-center">
++                <p className="eyebrow text-slate-400 mb-2">In Progress</p>
++                <h2 className="heading-2 text-slate-500 dark:text-slate-400">Content Coming Soon</h2>
++                <p className="body text-slate-400 mt-3 max-w-md mx-auto">
++                  This section is actively being built. Want to help shape it?
++                </p>
++                <a
++                  className="btn-primary mt-6 inline-flex"
++                  href="https://github.com/mathcodes/contentfordevelopers/blob/main/CONTRIBUTING.md"
++                  target="_blank"
++                  rel="noreferrer"
++                >
++                  Contribute
++                </a>
++              </div>
++            </div>
++          </section>
++        )}
+       </main>
+       <Footer />
+     </div>
