@@ -32,6 +32,17 @@ Like most repos, follow these steps to install the repo on your local machine:
 git clone https://github.com/mathcodes/contentfordevelopers.git
 ```
 
+- Install and run it (Node 24+, pnpm 10+):
+
+```bash
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm build      # production build — every page is pre-rendered as static HTML
+pnpm typecheck  # TypeScript check
+```
+
+The site is a **Next.js (App Router) + TypeScript** app. Routes live in `src/app/`, shared UI in `src/components/`, and content data in `src/data/`. Files in `src/assets/` are linked from the site by their GitHub URLs, so keep their paths stable.
+
 ## Contributing
 
 ### Section 1
@@ -72,3 +83,14 @@ Well, we all know that there are countless resources for basically any topic in 
 #### Why join the team?
 
 Well, we all know that there are countless resources for basically any topic in web development out there. So no, this is NOT just another resource that regurgitates info and slaps their logo on it. This is an effort to not only provide solutions to `Data Structures and Algorithms` problems, but to take each one a step or two further by including easy-to-follow, broken down explanations of each step. Pay it forward ;) Much love.
+
+## Publishing the weekly AI News briefing
+
+The **AI News** section (`/ainews`) is driven entirely by [`public/ai-news/articles.json`](public/ai-news/articles.json) — no code changes are needed to publish a new week.
+
+1. Add a new object to the `articles` array (copy an existing one as a template).
+2. Give it a unique `slug` (the date works well, e.g. `2026-12-01`) and an ISO `date` — the grid sorts newest first.
+3. Each `sections[].items[]` entry takes a `headline`, a `body` (use `**text**` for bold), and an optional `sources` array of `{ "name", "url" }` links shown under that fact.
+4. The article-level `sources` array is rendered as the Resources list at the bottom of the article.
+
+Each article gets its own pre-rendered page at `/ainews/<slug>`, plus entries in `/sitemap.xml` and `/llms.txt`. Push the JSON change and the next deploy publishes it.

@@ -2,7 +2,7 @@
 
 module.exports = {
   darkMode: "class",
-  content: ["./src/**/*.{js,jsx}"],
+  content: ["./src/app/**/*.{ts,tsx}", "./src/components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       fontSize: {
