@@ -1,4 +1,4 @@
-// On page load, restore saved theme preference to avoid FOUC
+    // On page load, restore saved theme preference to avoid FOUC
 if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
   document.documentElement.classList.add('dark');
 } else {
