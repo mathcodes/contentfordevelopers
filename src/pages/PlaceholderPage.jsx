@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import NavBar from '../components/navbar/Navbar';
 import Footer from '../components/footer/Footer';
 
@@ -13,7 +14,7 @@ export default function PlaceholderPage({ title = 'Coming Soon' }) {
           This section is being built. Check back soon for new content, or help us build it!
         </p>
         <div className="flex gap-4 flex-wrap justify-center">
-          <a href="/" className="btn-primary">Return Home</a>
+          <Link to="/" className="btn-primary">Return Home</Link>
           <a
             href="https://github.com/mathcodes/contentfordevelopers/blob/main/CONTRIBUTING.md"
             target="_blank"
