@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 const navigation = {
   content: [
     { name: 'LeetCode', href: '/leetcode' },
@@ -32,7 +34,11 @@ const FooterCol = ({ title, links }) => (
     <ul className="mt-4 space-y-3">
       {links.map((item) => (
         <li key={item.name}>
-          <a href={item.href} className={linkClass}>{item.name}</a>
+          {item.href.startsWith('/') ? (
+            <Link to={item.href} className={linkClass}>{item.name}</Link>
+          ) : (
+            <a href={item.href} className={linkClass}>{item.name}</a>
+          )}
         </li>
       ))}
     </ul>
