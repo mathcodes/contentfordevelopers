@@ -32,6 +32,17 @@ Like most repos, follow these steps to install the repo on your local machine:
 git clone https://github.com/mathcodes/contentfordevelopers.git
 ```
 
+- Install and run it (Node 24+, pnpm 10+):
+
+```bash
+pnpm install
+pnpm dev        # http://localhost:3000
+pnpm build      # production build — every page is pre-rendered as static HTML
+pnpm typecheck  # TypeScript check
+```
+
+The site is a **Next.js (App Router) + TypeScript** app. Routes live in `src/app/`, shared UI in `src/components/`, and content data in `src/data/`. Files in `src/assets/` are linked from the site by their GitHub URLs, so keep their paths stable.
+
 ## Contributing
 
 ### Section 1
@@ -82,4 +93,4 @@ The **AI News** section (`/ainews`) is driven entirely by [`public/ai-news/artic
 3. Each `sections[].items[]` entry takes a `headline`, a `body` (use `**text**` for bold), and an optional `sources` array of `{ "name", "url" }` links shown under that fact.
 4. The article-level `sources` array is rendered as the Resources list at the bottom of the article.
 
-Each article opens in its own tab at `/ainews/<slug>`.
+Each article gets its own pre-rendered page at `/ainews/<slug>`, plus entries in `/sitemap.xml` and `/llms.txt`. Push the JSON change and the next deploy publishes it.

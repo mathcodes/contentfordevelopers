@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+code,
+pre {
+  font-family: "Fira Code", ui-monospace, monospace;
+}
+
+
+@layer base {
+  .hero-bg {
+    background: linear-gradient(
+        45deg,
+        transparent 49%,
+        #14213d 49% 51%,
+        transparent 51%
+      ),
+      linear-gradient(-45deg, transparent 49%, #14213d 49% 51%, transparent 51%);
+    background-size: 3em 3em;
+    opacity: 15%;
+  }
+  .dark .hero-bg {
+    background: linear-gradient(
+        45deg,
+        transparent 49%,
+        #ffffff 49% 51%,
+        transparent 51%
+      ),
+      linear-gradient(-45deg, transparent 49%, #ffffff 49% 51%, transparent 51%);
+    background-size: 3em 3em;
+    opacity: 15%;
+  }
+
+  .gradientText {
+    @apply text-[rgba(0,0,0,0)];
+    @apply bg-clip-text;
+    @apply bg-gradient-to-r;
+    @apply from-accent;
+    @apply to-accent2;
+  }
+}
+
+@layer components {
+  .site-container {
+    @apply max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8;
+  }
+
+  .display {
+    font-size: clamp(1.75rem, 7vw, 3.5rem);
+    overflow-wrap: anywhere;
+    @apply font-extrabold leading-tight tracking-tight;
+  }
+
+  .heading-1 {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    @apply font-bold leading-tight;
+  }
+
+  .heading-2 {
+    font-size: clamp(1.25rem, 2.5vw, 1.875rem);
+    @apply font-semibold leading-snug;
+  }
+
+  .heading-3 {
+    @apply text-xl font-semibold leading-snug;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.12em];
+  }
+
+  .body-lg {
+    @apply text-lg leading-relaxed;
+  }
+
+  .body {
+    @apply text-base leading-relaxed;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-accent to-accent2 hover:opacity-90 active:scale-95 transition-all duration-200 no-underline;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold border-2 border-accent text-accent dark:border-[#f472d0] dark:text-[#f472d0] hover:bg-accent hover:text-white dark:hover:text-white active:scale-95 transition-all duration-200 no-underline;
+  }
+
+  .card {
+    @apply rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+}
